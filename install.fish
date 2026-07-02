@@ -164,6 +164,11 @@ fish -c 'rm -f caelestia-meta-*.pkg.tar.zst' 2> /dev/null
 # Install hypr* configs
 if confirm-overwrite $config/hypr
     log 'Installing hypr* configs...'
+
+    # Hyprland sources these on load; they must exist before the first reload.
+    mkdir -p $config/caelestia
+    touch $config/caelestia/hypr-vars.conf $config/caelestia/hypr-user.conf
+
     ln -s (realpath hypr) $config/hypr
     chmod u+x $config/hypr/scripts/wsaction.fish
     hyprctl reload

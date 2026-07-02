@@ -1,0 +1,73 @@
+# caelestia install.fish — package changes 2026-06-13
+# Restore ~/.config from ~/.config.bak-caelestia-20260613 before reverting.
+#
+#   ./caelestia-installed-packages.sh list
+#   ./caelestia-installed-packages.sh remove      # uninstall caelestia packages
+#   ./caelestia-installed-packages.sh restore-ii   # reinstall II quickshell
+#   ./caelestia-installed-packages.sh revert       # remove + restore-ii
+
+## Added for caelestia (19)
+caelestia-meta
+caelestia-shell
+caelestia-cli
+qtengine
+quickshell-git
+foot
+aubio
+gpu-screen-recorder
+inotify-tools
+app2unit-git
+libcava
+python-materialyoucolor
+papirus-icon-theme
+trash-cli
+ttf-cascadia-code-nerd
+
+## Removed for caelestia — reinstall on revert (1)
+illogical-impulse-quickshell-git
+
+## Quickshell swap (manual, required for caelestia shell to start)
+# paru -Rns illogical-impulse-quickshell-git
+# paru -S quickshell-git
+# caelestia shell -d
+
+## Make-only / build deps (26)
+python-uv
+pybind11
+python-anyio
+python-build
+python-distlib
+python-editables
+python-hatch
+python-hatch-vcs
+python-hatchling
+python-httpcore
+python-httpx
+python-hyperlink
+python-installer
+python-jaraco.classes
+python-jeepney
+python-keyring
+python-markdown-it-py
+python-mdurl
+python-pathspec
+python-pexpect
+python-pluggy
+python-ptyprocess
+python-pyproject-hooks
+python-python-discovery
+python-rich
+python-secretstorage
+python-setuptools-scm
+python-shellingham
+python-tomli-w
+python-tomlkit
+python-trove-classifiers
+python-userpath
+python-vcs-versioning
+python-virtualenv
+
+## Full revert order
+# 1. cp -a ~/.config.bak-caelestia-20260613 ~/.config
+# 2. ./caelestia-installed-packages.sh revert
+# 3. log out / log in
